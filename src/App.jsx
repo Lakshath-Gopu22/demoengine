@@ -121,7 +121,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openBookingModal()}
-                  className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-md transition active:scale-[0.98] ${theme.accentBg} ${theme.accentHover} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${theme.ctaRing}`}
+                  className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold shadow-md transition active:scale-[0.98] ${theme.accentButton} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${theme.ctaRing}`}
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{preset.hero.primaryCta}</span>
@@ -255,7 +255,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openBookingModal({ service: pkg.title })}
-                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-xs transition active:scale-[0.98] sm:text-sm ${theme.accentBg} ${theme.accentHover}`}
+                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold shadow-xs transition active:scale-[0.98] sm:text-sm ${theme.accentButton}`}
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     <span>{preset.servicesSection.ctaLabel}</span>
@@ -340,7 +340,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openBookingModal()}
-                  className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-md transition active:scale-[0.98] sm:w-auto ${theme.accentBg} ${theme.accentHover}`}
+                  className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold shadow-md transition active:scale-[0.98] sm:w-auto ${theme.accentButton}`}
                 >
                   <PhoneCall className="h-4 w-4" />
                   <span>Book Appointment / Enquire on WhatsApp</span>

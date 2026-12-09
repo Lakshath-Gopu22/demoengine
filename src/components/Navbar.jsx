@@ -47,10 +47,10 @@ export default function Navbar({ name, city, preset, onOpenBooking }) {
           <button
             type="button"
             onClick={() => onOpenBooking()}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] ${theme.accentBg} ${theme.accentHover} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${theme.ctaRing}`}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition active:scale-[0.98] ${theme.accentButton} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${theme.ctaRing}`}
           >
             <MessageCircle className="h-4 w-4" />
-            <span>Enquire on WhatsApp</span>
+            <span>Book on WhatsApp</span>
           </button>
         </nav>
 
@@ -59,7 +59,7 @@ export default function Navbar({ name, city, preset, onOpenBooking }) {
           <button
             type="button"
             onClick={() => onOpenBooking()}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white shadow-sm ${theme.accentBg}`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm ${theme.accentButton}`}
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>Book</span>
@@ -96,7 +96,7 @@ export default function Navbar({ name, city, preset, onOpenBooking }) {
                 setMenuOpen(false);
                 onOpenBooking();
               }}
-              className={`mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm ${theme.accentBg}`}
+              className={`mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-sm ${theme.accentButton}`}
             >
               <MessageCircle className="h-4 w-4" />
               <span>Book Appointment / Enquire on WhatsApp</span>

@@ -3,8 +3,10 @@ import {
   Calendar,
   CheckCheck,
   Clock,
+  ExternalLink,
   MessageCircle,
   Rocket,
+  Scissors,
   Sparkles,
   User,
   X,
@@ -23,6 +25,7 @@ export default function WhatsAppPreviewModal({
 }) {
   const serviceOptions = preset.servicesSection.items.map((item) => item.title);
   const slotOptions = preset.booking.slots;
+  const stylistOptions = preset.booking.stylists || [];
 
   const [customerName, setCustomerName] = useState('Priya Sharma');
   const [selectedService, setSelectedService] = useState(
@@ -30,6 +33,7 @@ export default function WhatsAppPreviewModal({
   );
   const [preferredDate, setPreferredDate] = useState('This Saturday');
   const [selectedSlot, setSelectedSlot] = useState(initialSlot || slotOptions[0]);
+  const [selectedStylist, setSelectedStylist] = useState(stylistOptions[0] || '');
   const [notes, setNotes] = useState('');
   const [simulatedSent, setSimulatedSent] = useState(false);
 
@@ -37,9 +41,10 @@ export default function WhatsAppPreviewModal({
     if (isOpen) {
       setSelectedService(initialService || serviceOptions[0]);
       setSelectedSlot(initialSlot || slotOptions[0]);
+      setSelectedStylist(stylistOptions[0] || '');
       setSimulatedSent(false);
     }
-  }, [isOpen, initialService, initialSlot]);
+  }, [isOpen, initialService, initialSlot, preset.key]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -58,6 +63,9 @@ export default function WhatsAppPreviewModal({
     `I would like to book / enquire via your website:`,
     `• Name: ${trimmedCustomer}`,
     `• Service: ${selectedService}`,
+    stylistOptions.length > 0 && selectedStylist
+      ? `• Stylist / Specialist: ${selectedStylist}`
+      : null,
     `• Preferred Day: ${preferredDate}`,
     `• Slot / Type: ${selectedSlot}`,
     notes.trim() ? `• Notes: ${notes.trim()}` : null,
@@ -65,11 +73,17 @@ export default function WhatsAppPreviewModal({
     .filter(Boolean)
     .join('\n');
 
+  const digitsOnlyPhone = (phone || '').replace(/\D/g, '');
+  const hasRealPhone = digitsOnlyPhone.length >= 10 && !phone.includes('[');
+  const directWhatsAppUrl = hasRealPhone
+    ? `https://wa.me/${digitsOnlyPhone}?text=${encodeURIComponent(liveWhatsAppMessage)}`
+    : null;
+
   const launchUrl = buildAgencyLaunchUrl(phone, name);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -141,24 +155,49 @@ export default function WhatsAppPreviewModal({
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
-              Selected Service / Package
-            </label>
-            <select
-              value={selectedService}
-              onChange={(e) => {
-                setSelectedService(e.target.value);
-                setSimulatedSent(false);
-              }}
-              className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm font-medium focus:border-emerald-600 focus:bg-white focus:outline-none"
-            >
-              {serviceOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+          <div className={stylistOptions.length > 0 ? 'grid gap-3 sm:grid-cols-2' : ''}>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                Selected Service / Ritual
+              </label>
+              <select
+                value={selectedService}
+                onChange={(e) => {
+                  setSelectedService(e.target.value);
+                  setSimulatedSent(false);
+                }}
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm font-medium focus:border-emerald-600 focus:bg-white focus:outline-none"
+              >
+                {serviceOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {stylistOptions.length > 0 && (
+              <div>
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-neutral-700">
+                  <Scissors className="h-3.5 w-3.5 text-emerald-700" />
+                  Specialist Preference
+                </label>
+                <select
+                  value={selectedStylist}
+                  onChange={(e) => {
+                    setSelectedStylist(e.target.value);
+                    setSimulatedSent(false);
+                  }}
+                  className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm font-medium focus:border-emerald-600 focus:bg-white focus:outline-none"
+                >
+                  {stylistOptions.map((stylist) => (
+                    <option key={stylist} value={stylist}>
+                      {stylist}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           <div>
@@ -235,26 +274,40 @@ export default function WhatsAppPreviewModal({
           {simulatedSent ? (
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950">
               <p className="font-semibold">
-                Preview Confirmed — That&apos;s how effortless it is!
+                Booking Preview Ready — Zero Friction for Customers!
               </p>
               <p className="mt-1 text-emerald-800">
-                Once live, clicking below opens WhatsApp directly to your business
-                number with {trimmedCustomer}&apos;s pre-filled booking message.
+                Once live, tapping WhatsApp opens your business chat directly with{' '}
+                {trimmedCustomer}&apos;s selected service and time slot pre-filled.
               </p>
             </div>
           ) : null}
 
           <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => setSimulatedSent(true)}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-neutral-950 shadow-sm transition hover:bg-[#1ebe5b] active:scale-[0.98]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>
-                {simulatedSent ? 'Preview Sent ✓' : 'Test Customer WhatsApp Send'}
-              </span>
-            </button>
+            {directWhatsAppUrl ? (
+              <a
+                href={directWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setSimulatedSent(true)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-neutral-950 shadow-sm transition hover:bg-[#1ebe5b] active:scale-[0.98]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Book Directly on WhatsApp</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-75" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSimulatedSent(true)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-neutral-950 shadow-sm transition hover:bg-[#1ebe5b] active:scale-[0.98]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>
+                  {simulatedSent ? 'Preview Sent ✓' : 'Test Customer WhatsApp Send'}
+                </span>
+              </button>
+            )}
 
             <a
               href={launchUrl}

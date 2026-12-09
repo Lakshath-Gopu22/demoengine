@@ -6,9 +6,174 @@ export const DEFAULT_CONFIG = {
 };
 
 export const NICHE_PRESETS = {
+  salon: {
+    key: 'salon',
+    label: 'Luxury Salon & Spa',
+    badge: 'Luxury Hair, Skin & Scalp Atelier',
+    theme: {
+      pageBg: 'bg-[#11100E] text-[#F5EFE6]',
+      surfaceBg: 'bg-[#181613]',
+      cardBg: 'bg-[#1F1C18]',
+      border: 'border-[#332C22]',
+      accentBg: 'bg-[#C9A46A]',
+      accentHover: 'hover:bg-[#D6B57E]',
+      accentButton:
+        'bg-gradient-to-r from-[#D5B278] to-[#B78B4B] text-[#14110E] hover:from-[#E0C08B] hover:to-[#C59755]',
+      accentText: 'text-[#D6B276]',
+      accentSoftBg: 'bg-[#2A2319]',
+      accentSoftText: 'text-[#E3C593]',
+      heroOverlay: 'from-[#11100E]/90 via-[#11100E]/35 to-transparent',
+      badgeBg: 'bg-[#241E16] text-[#E3C593] border-[#423524]',
+      monogramBg: 'bg-gradient-to-br from-[#DFC08A] to-[#9A7138] text-[#14110E]',
+      footerBg: 'bg-[#0A0908] text-[#EFE6D8]',
+      ctaRing: 'focus-visible:ring-[#D6B276]',
+      heroGlow:
+        'bg-[radial-gradient(circle_at_top_right,rgba(201,164,106,0.18),transparent_55%)]',
+    },
+    navLinks: [
+      { label: 'Rituals', href: '#services' },
+      { label: 'Atelier & Hours', href: '#showcase' },
+      { label: 'Reviews', href: '#reviews' },
+    ],
+    hero: {
+      eyebrow: (city) => `Flagship Hair, Skin & Scalp Atelier • ${city}`,
+      headline: (name, city) =>
+        `${name} — Elevated Hair & Aesthetic Salon in ${city}`,
+      subheadline: (name, city) =>
+        `Precision designer haircuts, dimensional balayage, Japanese head-spa rituals, and luxury skin aesthetics in a calm private lounge across ${city}.`,
+      primaryCta: 'Book Salon Appointment on WhatsApp',
+      secondaryCta: 'Explore Rituals & Slots',
+      heroImage:
+        'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+      heroImageAlt: 'Luxury modern hair salon lounge with backlit mirrors and styling chairs',
+      floatingStat: {
+        value: '4.9 ★',
+        label: (city) => `1,400+ Luxury Appointments in ${city}`,
+      },
+      highlights: [
+        'Senior Creative Stylists',
+        'Japanese Head-Spa Suite',
+        'Instant WhatsApp Slot Booking',
+      ],
+    },
+    servicesSection: {
+      eyebrow: 'Curated Salon Menu',
+      title: (name, city) => `Signature Rituals at ${name}, ${city}`,
+      subtitle:
+        'Every appointment begins with a 1-on-1 hair & scalp diagnosis using ammonia-free, salon-exclusive botanical formulations.',
+      ctaLabel: 'Book Appointment / Enquire on WhatsApp',
+      items: [
+        {
+          id: 'couture-cut-blowout',
+          tag: 'Signature Cut',
+          title: 'Designer Haircut & Silk Blowout',
+          price: '₹1,800 onwards',
+          description: (city) =>
+            `Face-framing architectural haircut in ${city} paired with clarifying scalp wash, deep moisture mask, and mirror-shine blowout.`,
+          features: [
+            '1-on-1 Face Geometry Consultation',
+            'Sulfate-Free Detox & Steam Mask',
+            'Long-Lasting Couture Blowdry Finish',
+          ],
+        },
+        {
+          id: 'balayage-olaplex',
+          tag: 'Color Atelier',
+          title: 'Balayage, Gloss & Bond Repair',
+          price: '₹5,500 onwards',
+          description: (city) =>
+            `Seamless sun-lit balayage, rich espresso brunettes, and ammonia-free root touch-ups protected by bond-building care in ${city}.`,
+          features: [
+            'Ammonia-Free Dimensional Gloss',
+            'Olaplex / Bond-Shield Protection',
+            'Custom Tone Maintenance Plan',
+          ],
+        },
+        {
+          id: 'headspa-hydra',
+          tag: 'Wellness Lounge',
+          title: 'Japanese Head Spa & Hydra Facial',
+          price: '₹3,200 onwards',
+          description: (city) =>
+            `Warm micro-mist scalp therapy, tension-melting neck massage, and medical-grade glow facial for total renewal in ${city}.`,
+          features: [
+            'Micro-Camera Scalp Analysis',
+            'Waterfall Mist & Acupressure Ritual',
+            'Zero-Downtime Glass-Skin Facial',
+          ],
+        },
+      ],
+    },
+    showcaseSection: {
+      type: 'salon-atelier',
+      eyebrow: 'Inside The Atelier',
+      title: (name, city) => `The ${name} Lounge Experience in ${city}`,
+      subtitle: (city) =>
+        `Private styling stations, quiet head-spa suites, and effortless same-day WhatsApp scheduling across ${city}.`,
+      ctaLabel: 'Lock Your Salon Slot on WhatsApp',
+      items: [
+        {
+          title: 'Editorial Cuts & Styling',
+          caption: 'Precision layering, signature waves & effortless daily texture',
+          image:
+            'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+          alt: 'Senior stylist crafting a luxury haircut and blowout',
+        },
+        {
+          title: 'Botanical Color & Keratin',
+          caption: 'Frizz-taming silk infusions & luminous multi-tone glossing',
+          image:
+            'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80',
+          alt: 'Luxury hair treatment and salon finishing session',
+        },
+        {
+          title: 'Private Lounge & Grooming',
+          caption: 'Warm architectural interiors designed for unhurried pampering',
+          image:
+            'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80',
+          alt: 'Upscale hair salon interior and grooming studio',
+        },
+      ],
+      hours: [
+        { day: 'Tuesday – Friday', time: '10:00 AM – 08:30 PM', status: 'Walk-in & Booking' },
+        { day: 'Saturday – Sunday', time: '09:30 AM – 09:00 PM', status: 'Priority Slots' },
+        { day: 'Monday', time: '11:00 AM – 07:00 PM (By Appointment)', status: 'Select Stylists' },
+      ],
+      quickSlots: ['10:30 AM', '12:30 PM', '03:30 PM', '06:00 PM', '07:30 PM'],
+    },
+    testimonials: [
+      {
+        quote: (name, city) =>
+          `Finally a truly international-grade hair studio in ${city}. My balayage at ${name} grew out seamlessly for months and felt softer than ever.`,
+        author: 'Shruti Menon',
+        role: (city) => `Balayage & Keratin Client • ${city}`,
+      },
+      {
+        quote: (name) =>
+          `The Japanese head spa at ${name} is pure magic. Booking my Friday evening slot on WhatsApp took less than 20 seconds.`,
+        author: 'Vikramaditya R.',
+        role: (city) => `Head Spa & Grooming • ${city}`,
+      },
+      {
+        quote: (name, city) =>
+          `Zero pushy upselling, calm music, spotless tools, and a haircut that actually holds its shape at home. ${name} is unmatched in ${city}.`,
+        author: 'Ananya Karthik',
+        role: (city) => `Signature Cut & Facial • ${city}`,
+      },
+    ],
+    booking: {
+      modalTitle: 'WhatsApp Salon Appointment',
+      modalSubtitle: (name, city) =>
+        `Choose your ritual, stylist preference, and time slot to book directly with ${name} (${city}) on WhatsApp.`,
+      slots: ['10:30 AM (Morning)', '12:30 PM (Midday)', '03:30 PM (Afternoon)', '06:00 PM (Evening)', '07:30 PM (Late Slot)'],
+      stylists: ['Senior Creative Director', 'Color & Keratin Specialist', 'Skin & Head-Spa Therapist', 'First Available Stylist'],
+      notesPlaceholder: 'Hair length, skin sensitivity, or preferred stylist...',
+    },
+  },
+
   bridal: {
     key: 'bridal',
-    label: 'Bridal & Salon',
+    label: 'Bridal Collections',
     badge: 'Bridal Atelier & Silk Styling',
     theme: {
       pageBg: 'bg-[#FDF9F5] text-[#2B1E1A]',
@@ -17,6 +182,7 @@ export const NICHE_PRESETS = {
       border: 'border-[#E9D7C8]',
       accentBg: 'bg-[#9E5E48]',
       accentHover: 'hover:bg-[#864D3A]',
+      accentButton: 'bg-[#9E5E48] text-white hover:bg-[#864D3A]',
       accentText: 'text-[#9E5E48]',
       accentSoftBg: 'bg-[#F5E6DC]',
       accentSoftText: 'text-[#7D4532]',
@@ -171,6 +337,7 @@ export const NICHE_PRESETS = {
       border: 'border-[#D2E7E3]',
       accentBg: 'bg-[#0F766E]',
       accentHover: 'hover:bg-[#0B5D57]',
+      accentButton: 'bg-[#0F766E] text-white hover:bg-[#0B5D57]',
       accentText: 'text-[#0F766E]',
       accentSoftBg: 'bg-[#E2F3F0]',
       accentSoftText: 'text-[#0B5D57]',
@@ -245,7 +412,7 @@ export const NICHE_PRESETS = {
           title: 'Clear Aligners & Laser Whitening',
           price: 'Custom Smile Preview',
           description: (city) =>
-            `Invisible orthodontic aligners and enamel-safe laser whitening designed for professionals and brides-to-be across ${city}.`,
+            `Invisible orthodontic aligners and enamel-safe laser whitening designed for professionals and smiles across ${city}.`,
           features: [
             'Digital 3D Smile Simulation',
             'Removable BPA-Free Trays',
@@ -314,6 +481,7 @@ export const NICHE_PRESETS = {
       border: 'border-[#DDD2C2]',
       accentBg: 'bg-[#26221E]',
       accentHover: 'hover:bg-[#3A342E]',
+      accentButton: 'bg-[#26221E] text-white hover:bg-[#3A342E]',
       accentText: 'text-[#8C6239]',
       accentSoftBg: 'bg-[#EAE0D2]',
       accentSoftText: 'text-[#6B4A28]',
@@ -460,13 +628,15 @@ export const NICHE_PRESETS = {
 
 export function resolveNichePreset(nicheParam) {
   const normalized = (nicheParam || '').trim().toLowerCase();
+  if (normalized === 'salon' || normalized === 'saloon' || normalized === 'spa') {
+    return NICHE_PRESETS.salon;
+  }
   if (normalized === 'dental' || normalized === 'clinic') {
     return NICHE_PRESETS.dental;
   }
   if (normalized === 'interiors' || normalized === 'studio') {
     return NICHE_PRESETS.interiors;
   }
-  // Default covers "bridal", "salon", or omitted/unknown
   return NICHE_PRESETS.bridal;
 }
 
